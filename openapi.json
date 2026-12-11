@@ -3,7 +3,7 @@
   "info": {
     "title": "Central Macatuba — API Pública",
     "version": "1.1.2",
-    "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato."
+    "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato. Rate limiting por IP (janela de 60s) pode responder HTTP 429 com Retry-After; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE (padrão 120/min, 0 desativa)."
   },
   "servers": [
     {
@@ -228,6 +228,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -518,6 +537,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -772,6 +810,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -969,6 +1026,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -1237,6 +1313,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -1543,6 +1638,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -1844,6 +1958,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -1938,19 +2071,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  ]
+                  "$ref": "#/components/schemas/JornalVerificarResponse"
                 }
               }
             },
@@ -2127,6 +2248,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -2395,6 +2535,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -2626,6 +2785,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -2780,48 +2958,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "sucesso",
-                    "pesquisa",
-                    "filtro",
-                    "zoom",
-                    "quantidade",
-                    "total",
-                    "resultados"
-                  ],
-                  "properties": {
-                    "sucesso": {
-                      "type": "boolean",
-                      "const": true
-                    },
-                    "pesquisa": {
-                      "type": "string"
-                    },
-                    "filtro": {
-                      "type": "string"
-                    },
-                    "zoom": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 22
-                    },
-                    "quantidade": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "total": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "resultados": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/MapaPesquisarResponse"
                 }
               }
             },
@@ -2985,6 +3122,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -3322,6 +3478,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -3607,6 +3782,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -3701,19 +3895,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  ]
+                  "$ref": "#/components/schemas/NovidadesVerificarResponse"
                 }
               }
             },
@@ -3890,6 +4072,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -4179,6 +4380,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -4431,6 +4651,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -4670,6 +4909,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -5008,6 +5266,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -5310,6 +5587,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -5524,6 +5820,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -5824,6 +6139,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -6023,6 +6357,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -6309,6 +6662,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -6523,6 +6895,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -6838,6 +7229,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -7205,6 +7615,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -7415,6 +7844,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -7693,6 +8141,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -7744,7 +8211,25 @@
               "type": "string",
               "maxLength": 50
             },
-            "description": "Filtra os registros pela origem (source) armazenada no banco."
+            "description": "Filtra os registros pela origem (source) armazenada no banco. Prefira o alias `provedor`; se ambos forem informados, precisam concordar."
+          },
+          {
+            "name": "provedor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "openweathermap",
+                "weatherapi",
+                "visualcrossing",
+                "tomorrowio",
+                "meteostat",
+                "inmet",
+                "todos"
+              ]
+            },
+            "description": "Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400."
           },
           {
             "name": "start",
@@ -7796,64 +8281,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "status",
-                    "cidade",
-                    "total",
-                    "quantidade",
-                    "paginacao",
-                    "dados"
-                  ],
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "const": "sucesso"
-                    },
-                    "cidade": {
-                      "type": "string",
-                      "const": "Macatuba"
-                    },
-                    "total": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "dados": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "quantidade": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "paginacao": {
-                      "type": "object",
-                      "required": [
-                        "pagina",
-                        "limite",
-                        "total"
-                      ],
-                      "properties": {
-                        "pagina": {
-                          "type": "integer",
-                          "minimum": 1
-                        },
-                        "limite": {
-                          "type": "integer",
-                          "minimum": 1,
-                          "maximum": 100
-                        },
-                        "total": {
-                          "type": "integer",
-                          "minimum": 0
-                        }
-                      },
-                      "additionalProperties": false
-                    }
-                  }
+                  "$ref": "#/components/schemas/TempoVerificarResponse"
                 }
               }
             },
@@ -8030,6 +8458,25 @@
                       "$ref": "#/components/schemas/ApiErrorResponse"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -8419,6 +8866,25 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos até o fim da janela atual de rate limiting.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro.",
             "content": {
@@ -8518,6 +8984,427 @@
           }
         },
         "additionalProperties": false
+      },
+      "ApiSuccessResponse": {
+        "type": "object",
+        "description": "Envelope canônico de sucesso para respostas em objeto. Os endpoints legados mantêm seus formatos próprios (ver os schemas específicos, ex. TempoVerificarResponse, MapaPesquisarResponse, JornalVerificarResponse e NovidadesVerificarResponse, que podem retornar lista ou objeto sem este envelope); por isso nenhum campo é obrigatório aqui e propriedades adicionais são permitidas. Erros usam ApiErrorResponse.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "sucesso",
+              "ok"
+            ]
+          },
+          "sucesso": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "cidade": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quantidade": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "paginacao": {
+            "$ref": "#/components/schemas/PaginationInfo"
+          },
+          "dados": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "resultados": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "PaginationInfo": {
+        "type": "object",
+        "required": [
+          "pagina",
+          "limite",
+          "total"
+        ],
+        "properties": {
+          "pagina": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "TempoRegistro": {
+        "type": "object",
+        "description": "Registro da tabela tempo. Valores numéricos podem vir como string do PDO/MySQL.",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "temperature": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "humidity": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "wind_speed": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "wind_dir": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "pressure": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "rain": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "TempoVerificarResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "cidade",
+          "total",
+          "quantidade",
+          "paginacao",
+          "dados"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "sucesso"
+          },
+          "cidade": {
+            "type": "string",
+            "const": "Macatuba"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quantidade": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "paginacao": {
+            "$ref": "#/components/schemas/PaginationInfo"
+          },
+          "dados": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TempoRegistro"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapaPonto": {
+        "type": "object",
+        "description": "Ponto de mapa_pontos retornado por mapa/pesquisar.",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "nome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "descricao": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tipo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "criador": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "verificado": {
+            "type": [
+              "string",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          "feito": {
+            "type": [
+              "string",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          "criado_em": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "atualizado_em": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapaPesquisarResponse": {
+        "type": "object",
+        "required": [
+          "sucesso",
+          "pesquisa",
+          "filtro",
+          "zoom",
+          "quantidade",
+          "total",
+          "resultados"
+        ],
+        "properties": {
+          "sucesso": {
+            "type": "boolean",
+            "const": true
+          },
+          "pesquisa": {
+            "type": "string"
+          },
+          "filtro": {
+            "type": "string"
+          },
+          "zoom": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 22
+          },
+          "quantidade": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "resultados": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapaPonto"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "JornalNoticia": {
+        "type": "object",
+        "description": "Notícia de jornal_noticias. Na listagem (funcao=todas) o conteúdo vem em 'texto' e a data em 'data'; na consulta individual (funcao=uma) vêm 'conteudo' e 'data_publicacao'.",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "criador": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titulo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subtitulo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conteudo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "texto": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data_publicacao": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "feito": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verificado": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "JornalVerificarResponse": {
+        "description": "funcao=todas retorna lista de notícias; funcao=uma retorna uma notícia.",
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JornalNoticia"
+            }
+          },
+          {
+            "$ref": "#/components/schemas/JornalNoticia"
+          }
+        ]
+      },
+      "Novidade": {
+        "type": "object",
+        "description": "Registro de novidades retornado por novidades/verificar.",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "titulo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conteudo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "NovidadesVerificarResponse": {
+        "description": "funcao=tudo retorna lista de novidades; funcao=uma retorna uma novidade.",
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Novidade"
+            }
+          },
+          {
+            "$ref": "#/components/schemas/Novidade"
+          }
+        ]
       }
     }
   }
