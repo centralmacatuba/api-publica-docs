@@ -3,7 +3,7 @@
   "info": {
     "title": "Central Macatuba — API Pública",
     "version": "1.1.2",
-    "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato. Rate limiting por IP (janela de 60s) pode responder HTTP 429 com Retry-After; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE (padrão 120/min, 0 desativa)."
+    "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato. Rate limiting por IP (janela de 60s) pode responder HTTP 429 com Retry-After; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE (padrão 120/min, 0 desativa). HEAD nos endpoints de dados é interceptado pelo gateway e responde HTTP 204 sem corpo, sem executar nem encaminhar o endpoint."
   },
   "servers": [
     {
@@ -793,6 +793,25 @@
           },
           "502": {
             "description": "Falha do gateway ao encaminhar a requisição ao serviço privado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "description": "O corpo de erro é encaminhado pelo gateway ou endpoint; os campos variam conforme a condição."
+                    },
+                    {
+                      "$ref": "#/components/schemas/ApiErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Geração de PDF temporariamente indisponível (biblioteca Dompdf não disponível no servidor), para formato=pdf.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2594,7 +2613,7 @@
           "links"
         ],
         "summary": "verificar",
-        "description": "Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.",
+        "description": "Consulta links públicos. Somente funcao=tudo e funcao=uma são públicos; as solicitações pendentes de moderação não são expostas pela API pública.",
         "operationId": "links_verificar",
         "parameters": [
           {
@@ -2605,12 +2624,11 @@
               "type": "string",
               "enum": [
                 "tudo",
-                "uma",
-                "pendentes"
+                "uma"
               ],
               "default": "tudo"
             },
-            "description": "Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes."
+            "description": "Escolhe entre a lista de links ou um link por ID. Solicitações pendentes não fazem parte da API pública."
           },
           {
             "name": "id",
@@ -2625,7 +2643,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação.",
+            "description": "Retorna a lista de links ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4719,13 +4737,14 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Slug do redirecionamento (identificador cadastrado), não uma URL completa."
           },
           {
             "name": "host",
             "in": "query",
-            "required": true,
-            "description": "Host original da página que iniciou o redirecionamento.",
+            "required": false,
+            "description": "Host original da página que iniciou o redirecionamento. Só é validado quando o slug existe: nesse caso é obrigatório e deve ser um host centralmacatuba.qzz.io ou centralmacatuba.dpdns.org (400 invalid_host se ausente ou inválido), mesmo quando o redirecionamento é allowed_all. Se o slug não existir, a resposta é exists=false sem validar o host.",
             "schema": {
               "type": "string",
               "pattern": "^([a-z0-9-]+\\.)*centralmacatuba\\.(qzz\\.io|dpdns\\.org)$"
@@ -7676,17 +7695,6 @@
         "summary": "streaming / live / verificar",
         "description": "Consulta informações do streaming ao vivo.",
         "operationId": "servicos_streaming_live_verificar",
-        "parameters": [
-          {
-            "name": "funcao",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "tudo"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Retorna transmissões ao vivo e transmissões agendadas consultadas no YouTube.",
@@ -7831,6 +7839,25 @@
           },
           "502": {
             "description": "Falha do gateway ao encaminhar a requisição ao serviço privado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "description": "O corpo de erro é encaminhado pelo gateway ou endpoint; os campos variam conforme a condição."
+                    },
+                    {
+                      "$ref": "#/components/schemas/ApiErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Serviço de streaming ao vivo não configurado ou temporariamente indisponível.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8552,6 +8579,16 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Domínio não autorizado pelo gateway.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -8565,6 +8602,16 @@
         "responses": {
           "200": {
             "description": "Health check consultado com HEAD; resposta sem corpo."
+          },
+          "403": {
+            "description": "Domínio não autorizado pelo gateway.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -8759,25 +8806,6 @@
           },
           "403": {
             "description": "Domínio ou acesso não autorizado pelo gateway.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "additionalProperties": true,
-                      "description": "O corpo de erro é encaminhado pelo gateway ou endpoint; os campos variam conforme a condição."
-                    },
-                    {
-                      "$ref": "#/components/schemas/ApiErrorResponse"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Rota ou recurso não encontrado.",
             "content": {
               "application/json": {
                 "schema": {
