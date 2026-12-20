@@ -596,7 +596,7 @@
           "calendario"
         ],
         "summary": "gerar",
-        "description": "Gera o calendário anual em JSON, PDF ou PNG.",
+        "description": "Gera o calendário anual em JSON, PDF ou PNG. Para pdf/png, retorno=blob (padrão) devolve o arquivo e retorno=url devolve JSON com a URL pública padronizada do arquivo no R2.",
         "operationId": "calendario_gerar",
         "parameters": [
           {
@@ -623,52 +623,96 @@
               ],
               "default": "json"
             }
+          },
+          {
+            "name": "retorno",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "blob",
+                "url"
+              ],
+              "default": "blob"
+            },
+            "description": "Somente para formato=pdf ou png: blob devolve o arquivo; url garante o arquivo no R2 e devolve JSON com ano, formato e url. Com formato=json, retorno=url responde 400."
           }
         ],
         "responses": {
           "200": {
-            "description": "Calendário anual no formato solicitado: JSON, PDF ou PNG.",
+            "description": "Calendário anual no formato solicitado: JSON, PDF ou PNG. Com retorno=url (pdf/png), JSON com ano, formato e a URL pública do arquivo.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "ano",
-                    "meses"
-                  ],
-                  "properties": {
-                    "ano": {
-                      "type": "integer"
-                    },
-                    "meses": {
+                  "oneOf": [
+                    {
                       "type": "object",
-                      "additionalProperties": {
-                        "type": "object",
-                        "additionalProperties": {
+                      "required": [
+                        "ano",
+                        "meses"
+                      ],
+                      "properties": {
+                        "ano": {
+                          "type": "integer"
+                        },
+                        "meses": {
                           "type": "object",
-                          "properties": {
-                            "dia": {
-                              "type": "string"
-                            },
-                            "eventos": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "additionalProperties": true
-                              }
-                            },
-                            "feriado": {
-                              "type": [
-                                "string",
-                                "null"
-                              ]
+                          "additionalProperties": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "dia": {
+                                  "type": "string"
+                                },
+                                "eventos": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                  }
+                                },
+                                "feriado": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": true
                             }
-                          },
-                          "additionalProperties": true
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "ano",
+                        "formato",
+                        "url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "ano": {
+                          "type": "integer"
+                        },
+                        "formato": {
+                          "type": "string",
+                          "enum": [
+                            "pdf",
+                            "png"
+                          ]
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "URL pública padronizada do arquivo no R2, por ano."
                         }
                       }
                     }
-                  }
+                  ]
                 }
               },
               "application/pdf": {
@@ -811,7 +855,7 @@
             }
           },
           "503": {
-            "description": "Geração de PDF temporariamente indisponível (biblioteca Dompdf não disponível no servidor), para formato=pdf.",
+            "description": "Geração de PDF indisponível ou, com retorno=url, falha ao gravar o arquivo no R2.",
             "content": {
               "application/json": {
                 "schema": {
