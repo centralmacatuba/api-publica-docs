@@ -4793,16 +4793,6 @@
               "type": "string",
               "pattern": "^([a-z0-9-]+\\.)*centralmacatuba\\.(qzz\\.io|dpdns\\.org)$"
             }
-          },
-          {
-            "name": "host",
-            "in": "query",
-            "required": true,
-            "description": "Host original da página que iniciou o redirecionamento.",
-            "schema": {
-              "type": "string",
-              "pattern": "^([a-z0-9-]+\\.)*centralmacatuba\\.(qzz\\.io|dpdns\\.org)$"
-            }
           }
         ],
         "responses": {
