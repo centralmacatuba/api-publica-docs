@@ -2,7 +2,7 @@
   "openapi": "3.1.2",
   "info": {
     "title": "Central Macatuba — API Pública",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato. Rate limiting por IP (janela de 60s) pode responder HTTP 429 com Retry-After; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE (padrão 120/min, 0 desativa). HEAD nos endpoints de dados é interceptado pelo gateway e responde HTTP 204 sem corpo, sem executar nem encaminhar o endpoint."
   },
   "servers": [
@@ -3247,7 +3247,7 @@
           "mapa"
         ],
         "summary": "verificar",
-        "description": "Retorna mapas quando tipo=mapas (catálogo sem paginação); nos demais casos retorna pontos filtrados e paginados por page/limit. total representa o total filtrado e quantidade o tamanho da página.",
+        "description": "Retorna mapas quando tipo=mapas (catálogo sem paginação; formato=2d filtra leaflet, formato=3d maplibre/cesium, formato=360 retorna panoramas 360 próprios aprovados); nos demais casos retorna pontos filtrados e paginados por page/limit. total representa o total filtrado e quantidade o tamanho da página.",
         "operationId": "mapa_verificar",
         "parameters": [
           {
@@ -3256,6 +3256,20 @@
             "required": false,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "formato",
+            "in": "query",
+            "required": false,
+            "description": "Só com tipo=mapas: 2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Ausente retorna o catálogo de camadas inteiro. Valor inválido ou sem tipo=mapas responde 400.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2d",
+                "3d",
+                "360"
+              ]
             }
           },
           {
@@ -3327,8 +3341,17 @@
                     "dados": {
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "additionalProperties": true
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/MapaMapa"
+                          },
+                          {
+                            "$ref": "#/components/schemas/MapaPonto"
+                          },
+                          {
+                            "$ref": "#/components/schemas/MapaPanorama"
+                          }
+                        ]
                       }
                     },
                     "quantidade": {
@@ -9292,6 +9315,242 @@
               "boolean",
               "null"
             ]
+          },
+          "criado_em": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "atualizado_em": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapaMapa": {
+        "type": "object",
+        "description": "Definição de camada de mapa_mapas retornada por mapa/verificar?tipo=mapas. zoom é o zoom máximo da camada; url é o fallback raster e style_url o estilo vetorial (engine=maplibre). pitch/bearing nulos significam que o cliente decide o padrão de câmera.",
+        "required": [
+          "mapa_id",
+          "nome",
+          "tipo",
+          "engine",
+          "url",
+          "style_url",
+          "terrain_url",
+          "terrain_encoding",
+          "terrain_exaggeration",
+          "buildings",
+          "pitch",
+          "bearing",
+          "attribution",
+          "zoom",
+          "criado_em"
+        ],
+        "properties": {
+          "mapa_id": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "engine": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "leaflet",
+              "maplibre",
+              "cesium",
+              null
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "URL de tiles raster (fallback quando há style_url)."
+          },
+          "style_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "Estilo vetorial MapLibre (https); obrigatório quando engine=maplibre."
+          },
+          "terrain_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Template https de tiles de terreno (raster-dem), ex. com {z}/{x}/{y}; exige terrain_encoding."
+          },
+          "terrain_encoding": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "terrarium",
+              "mapbox",
+              null
+            ]
+          },
+          "terrain_exaggeration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 3
+          },
+          "buildings": {
+            "type": "boolean",
+            "description": "Extrusão de prédios 3D quando o estilo suporta."
+          },
+          "pitch": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 85
+          },
+          "bearing": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -180,
+            "maximum": 180
+          },
+          "attribution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zoom": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Zoom máximo da camada."
+          },
+          "criado_em": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "MapaPanorama": {
+        "type": "object",
+        "description": "Panorama 360 próprio aprovado de mapa_panoramas, retornado por mapa/verificar?tipo=mapas&formato=360. imagem é a equirretangular https; hotspots aponta para outros panoramas pelo id. Street View não entra aqui (embed externo).",
+        "required": [
+          "id",
+          "titulo",
+          "imagem",
+          "latitude",
+          "longitude",
+          "origem",
+          "credito",
+          "licenca",
+          "data_captacao",
+          "hotspots",
+          "ordem",
+          "status",
+          "criado_em",
+          "atualizado_em"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "imagem": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL https da imagem equirretangular."
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "origem": {
+            "type": "string",
+            "enum": [
+              "drone",
+              "camera-360",
+              "celular"
+            ]
+          },
+          "credito": {
+            "type": "string",
+            "description": "Autoria declarada do panorama."
+          },
+          "licenca": {
+            "type": "string",
+            "description": "Licença declarada, ex. CC BY 4.0."
+          },
+          "data_captacao": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "hotspots": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "required": [
+                "destino",
+                "titulo"
+              ],
+              "properties": {
+                "destino": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "id do panorama de destino."
+                },
+                "titulo": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "ordem": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "aprovado"
+            ],
+            "description": "Leitura pública só retorna aprovados."
           },
           "criado_em": {
             "type": [
