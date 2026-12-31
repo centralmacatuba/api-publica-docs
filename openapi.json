@@ -2,7 +2,7 @@
   "openapi": "3.1.2",
   "info": {
     "title": "Central Macatuba — API Pública",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato. Rate limiting por IP (janela de 60s) pode responder HTTP 429 com Retry-After; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE (padrão 120/min, 0 desativa). HEAD nos endpoints de dados é interceptado pelo gateway e responde HTTP 204 sem corpo, sem executar nem encaminhar o endpoint."
   },
   "servers": [
@@ -3262,7 +3262,7 @@
             "name": "formato",
             "in": "query",
             "required": false,
-            "description": "Só com tipo=mapas: 2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Ausente retorna o catálogo de camadas inteiro. Valor inválido ou sem tipo=mapas responde 400.",
+            "description": "2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Sem tipo, formato implica tipo=mapas; com tipo diferente de mapas responde 400. Ausente retorna o catálogo de camadas inteiro (com tipo=mapas). Valor inválido responde 400.",
             "schema": {
               "type": "string",
               "enum": [
