@@ -45,9 +45,9 @@ Acesse <http://localhost:8000/>. Não é necessário PHP, Node.js, banco de dado
 
 ## Configurar o GitHub Pages
 
-O endereço esperado é <https://centralmacatuba.github.io/api-publica-docs/>. Ele só estará publicado depois de o proprietário habilitar a configuração:
+O endereço esperado é <https://central-macatuba.github.io/api-publica-docs/>. Ele só estará publicado depois de o proprietário habilitar a configuração:
 
-1. Abra o repositório `centralmacatuba/api-publica-docs` no GitHub.
+1. Abra o repositório `central-macatuba/api-publica-docs` no GitHub.
 2. Entre em **Settings → Pages**.
 3. Em **Build and deployment**, escolha **Deploy from a branch**.
 4. Selecione a branch que contém a implementação (`principal`) e a pasta `/(root)`, caso deseje testar esta branch antes de integrar as alterações.
@@ -64,7 +64,7 @@ Abra a documentação e, nas ferramentas de desenvolvedor do navegador, confira 
 - A requisição da especificação não deve apontar para `publica.api.centralmacatuba.qzz.io/openapi.json`.
 - O carregamento do CSS e do JavaScript do Swagger UI ocorrerá em `cdn.jsdelivr.net`.
 
-Também é possível abrir diretamente <https://centralmacatuba.github.io/api-publica-docs/openapi.json> após a publicação estar ativa.
+Também é possível abrir diretamente <https://central-macatuba.github.io/api-publica-docs/openapi.json> após a publicação estar ativa.
 
 ## Try it out, CORS e limites
 
