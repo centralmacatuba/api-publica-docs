@@ -2,17 +2,13 @@
   "openapi": "3.1.2",
   "info": {
     "title": "Central Macatuba — API Pública",
-    "version": "1.3.1",
+    "version": "1.2.4",
     "description": "Contrato da API pública Central Macatuba. As rotas documentadas correspondem à allowlist do gateway público. Para endpoints cujo esquema de sucesso ainda não está formalizado no código, a resposta JSON é descrita de forma permissiva, sem afirmar uma estrutura que não foi comprovada. Endpoints administrativos e auxiliares excluídos pelo projeto não fazem parte deste contrato. Rate limiting por IP (janela de 60s) declara RateLimit-Limit, RateLimit-Remaining e RateLimit-Reset (segundos até o fim da janela) nas respostas encaminhadas e pode responder HTTP 429 com Retry-After; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE (padrão 120/min, 0 desativa). HEAD nos endpoints de dados é interceptado pelo gateway e responde HTTP 204 sem corpo, sem executar nem encaminhar o endpoint."
   },
   "servers": [
     {
       "url": "https://publica.api.centralmacatuba.qzz.io",
       "description": "Domínio canônico."
-    },
-    {
-      "url": "https://publica.api.centralmacatuba.dpdns.org",
-      "description": "Domínio alternativo oficial."
     }
   ],
   "tags": [
